@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Heroes — an open-source financial analytics & money flow dashboard template with an interactive Sankey diagram, transactions, reports and cashflow insights." />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>Heroes — Financial Analytics & Money Flow</title>
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Heroes — Financial Analytics & Money Flow" />
+  <meta property="og:description" content="Interactive money flow dashboard template: Sankey diagram, transactions, reports and cashflow insights." />
+  <meta property="og:image" content="assets/img/preview.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111827'/%3E%3Cpath d='M5 4.5C5 3.67157 5.67157 3 6.5 3H8.5C9.32843 3 10 3.67157 10 4.5V10.2C10 10.6418 10.3582 11 10.8 11H13.2C13.6418 11 14 10.6418 14 10.2V4.5C14 3.67157 14.6716 3 15.5 3H17.5C18.3284 3 19 3.67157 19 4.5V19.5C19 20.3284 18.3284 21 17.5 21H15.5C14.6716 21 14 20.3284 14 19.5V14.8C14 14.3582 13.6418 14 13.2 14H10.8C10.3582 14 10 14.3582 10 14.8V19.5C10 20.3284 9.32843 21 8.5 21H6.5C5.67157 21 5 20.3284 5 19.5V4.5Z' fill='white'/%3E%3Ccircle cx='17' cy='6' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind theme (project configuration) -->
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#F5F6FA] dark:bg-obsidian-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-[#F5F6FA]/90 dark:bg-obsidian-950/90 backdrop-blur-md border-b border-gray-200/70 dark:border-gray-800/70 transition-colors">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+
+      <!-- Left: Mobile Menu + Heroes Brand Logo + Navigation Tabs -->
+      <div class="flex items-center gap-4 lg:gap-10">
+        <!-- Mobile Hamburger -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu"
+          class="md:hidden p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-obsidian-800 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Custom Heroes SVG Brand Logo -->
+        <button type="button" onclick="navigateTo('analytics')" class="flex items-center gap-2.5 group focus:outline-none" title="Heroes Financial Analytics">
+          <div class="w-9 h-9 rounded-xl bg-gray-900 dark:bg-brand-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Sharp Geometric Stylized "H" Wave Mark -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 4.5C5 3.67157 5.67157 3 6.5 3H8.5C9.32843 3 10 3.67157 10 4.5V10.2C10 10.6418 10.3582 11 10.8 11H13.2C13.6418 11 14 10.6418 14 10.2V4.5C14 3.67157 14.6716 3 15.5 3H17.5C18.3284 3 19 3.67157 19 4.5V19.5C19 20.3284 18.3284 21 17.5 21H15.5C14.6716 21 14 20.3284 14 19.5V14.8C14 14.3582 13.6418 14 13.2 14H10.8C10.3582 14 10 14.3582 10 14.8V19.5C10 20.3284 9.32843 21 8.5 21H6.5C5.67157 21 5 20.3284 5 19.5V4.5Z" fill="white"/>
+              <circle cx="17" cy="6" r="2.2" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-lg tracking-tight text-gray-900 dark:text-white hidden sm:inline">Heroes</span>
+        </button>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-7 h-[72px]" aria-label="Primary Navigation">
+          <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')"
+            class="nav-tab relative h-full flex items-center text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+            Dashboard
+            <span class="nav-indicator absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gray-900 dark:bg-brand-500 scale-x-0 transition-transform origin-left"></span>
+          </button>
+          <button type="button" data-nav="transactions" onclick="navigateTo('transactions')"
+            class="nav-tab relative h-full flex items-center text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+            Transactions
+            <span class="nav-indicator absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gray-900 dark:bg-brand-500 scale-x-0 transition-transform origin-left"></span>
+          </button>
+          <button type="button" data-nav="analytics" onclick="navigateTo('analytics')"
+            class="nav-tab relative h-full flex items-center text-[15px] font-semibold text-gray-900 dark:text-white transition">
+            Analytics
+            <span class="nav-indicator absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gray-900 dark:bg-brand-500 scale-x-100 transition-transform origin-left"></span>
+          </button>
+          <button type="button" data-nav="history" onclick="navigateTo('history')"
+            class="nav-tab relative h-full flex items-center text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+            History
+            <span class="nav-indicator absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gray-900 dark:bg-brand-500 scale-x-0 transition-transform origin-left"></span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Controls: Global Search, Theme Pill, Notifications, Profile Avatar -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+
+        <!-- Expandable Global Search -->
+        <div class="relative" id="globalSearchWrapper">
+          <div class="flex items-center bg-white dark:bg-obsidian-850 border border-gray-200/80 dark:border-gray-700/80 rounded-full px-3 py-1.5 shadow-sm transition-all focus-within:ring-2 focus-within:ring-brand-500/40">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 shrink-0"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search... (Ctrl+K)" autocomplete="off"
+              class="w-24 sm:w-40 focus:w-44 sm:focus:w-56 transition-all bg-transparent border-none outline-none text-sm pl-2 text-gray-800 dark:text-gray-100 placeholder-gray-400" />
+          </div>
+          <!-- Live Search Dropdown -->
+          <div id="globalSearchDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-float overflow-hidden z-50">
+            <div class="px-4 py-2.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Quick Search Results</span>
+              <span class="text-[11px] text-gray-400">ESC to close</span>
+            </div>
+            <div id="globalSearchResults" class="max-h-72 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
+          </div>
+        </div>
+
+        <!-- Light / Dark Mode Pill Toggle -->
+        <div class="flex items-center p-1 rounded-full bg-gray-200/80 dark:bg-obsidian-800 border border-gray-200/60 dark:border-gray-700/60" role="group" aria-label="Theme Switcher">
+          <button id="darkModeBtn" type="button" onclick="setTheme('dark')" title="Obsidian Dark Mode"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 dark:text-amber-400 dark:bg-obsidian-950 dark:shadow-sm transition-all">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <button id="lightModeBtn" type="button" onclick="setTheme('light')" title="Clean Light Mode"
+            class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-gray-900 shadow-sm dark:bg-transparent dark:text-gray-400 dark:shadow-none transition-all">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Notification Bell Dropdown -->
+        <div class="relative">
+          <button id="notifBtn" type="button" onclick="toggleDropdown('notifDropdown')" title="Notifications"
+            class="relative w-10 h-10 rounded-full bg-white dark:bg-obsidian-850 border border-gray-200/80 dark:border-gray-700/80 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-obsidian-800 shadow-sm transition">
+            <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+            <span id="notifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-obsidian-850"></span>
+          </button>
+
+          <div id="notifDropdown" class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-3xl shadow-float overflow-hidden z-50">
+            <div class="px-5 py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-sm text-gray-900 dark:text-white">Notifications</h3>
+                <span id="notifUnreadBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">3</span>
+              </div>
+              <button type="button" onclick="markAllNotificationsRead()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                Mark all as read
+              </button>
+            </div>
+            <div id="notifList" class="max-h-80 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
+          </div>
+        </div>
+
+        <!-- User Profile Avatar Dropdown -->
+        <div class="relative">
+          <button id="profileBtn" type="button" onclick="toggleDropdown('profileDropdown')" title="Account Menu"
+            class="w-10 h-10 rounded-full ring-2 ring-brand-500/30 hover:ring-brand-500 transition overflow-hidden bg-brand-100 dark:bg-brand-900/40 shrink-0">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
+              alt="Elena Vance"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%234F46E5%22/><text x=%2250%22 y=%2258%22 font-size=%2238%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>EV</text></svg>';" />
+          </button>
+
+          <div id="profileDropdown" class="hidden absolute right-0 mt-2.5 w-64 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-3xl shadow-float p-2 z-50">
+            <div class="px-3.5 py-3 border-b border-gray-100 dark:border-gray-800">
+              <p class="font-bold text-sm text-gray-900 dark:text-white">Elena Vance</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">elena@heroes.finance</p>
+            </div>
+            <div class="py-1.5 space-y-0.5">
+              <button type="button" onclick="closeAllDropdowns(); openSettingsModal();"
+                class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-obsidian-800 transition">
+                <i data-lucide="settings" class="w-4 h-4 text-gray-400"></i> Account Settings
+              </button>
+              <button type="button" onclick="closeAllDropdowns(); exportTransactionsCSV();"
+                class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-obsidian-800 transition">
+                <i data-lucide="download" class="w-4 h-4 text-gray-400"></i> Export Data (CSV)
+              </button>
+              <button type="button" onclick="closeAllDropdowns(); exportDataJSON();"
+                class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-obsidian-800 transition">
+                <i data-lucide="file-json" class="w-4 h-4 text-gray-400"></i> Export Backup (JSON)
+              </button>
+              <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
+              <button type="button" onclick="closeAllDropdowns(); openConfirmModal('Reset All Data?', 'This will restore Heroes default transactions, cards, and reports. Any custom edits will be overwritten.', resetDefaultData);"
+                class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Default
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-black/40 backdrop-blur-xs z-40" onclick="closeMobileDrawer()"></div>
+  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 w-72 bg-white dark:bg-obsidian-900 z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col p-6">
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gray-900 dark:bg-brand-600 flex items-center justify-center">
+          <span class="text-white font-extrabold text-sm">H</span>
+        </div>
+        <span class="font-extrabold text-lg text-gray-900 dark:text-white">Heroes</span>
+      </div>
+      <button type="button" onclick="closeMobileDrawer()" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-obsidian-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <nav class="space-y-1.5 flex-1">
+      <button type="button" data-mobile-nav="dashboard" onclick="navigateTo('dashboard'); closeMobileDrawer();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-obsidian-800">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+      </button>
+      <button type="button" data-mobile-nav="transactions" onclick="navigateTo('transactions'); closeMobileDrawer();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-obsidian-800">
+        <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Transactions
+      </button>
+      <button type="button" data-mobile-nav="analytics" onclick="navigateTo('analytics'); closeMobileDrawer();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+      </button>
+      <button type="button" data-mobile-nav="history" onclick="navigateTo('history'); closeMobileDrawer();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-obsidian-800">
+        <i data-lucide="history" class="w-4 h-4"></i> History
+      </button>
+    </nav>
+    <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-400">
+      © 2026 Heroes Financial Technologies
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN SPA CONTAINER ==================== -->
+  <main id="appMain" class="flex-1 w-full">
+
+    <!-- ================================================================ -->
+    <!-- VIEW 1: ANALYTICS (1:1 VISUAL CLONE OF SCREENSHOT — DEFAULT)     -->
+    <!-- ================================================================ -->
+    <section id="view-analytics" class="spa-view">
+      <!-- Upper Section: Money Flow + Filters -->
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT 9 COLS: Money Flow Interactive Sankey Diagram -->
+          <div class="lg:col-span-9 animate-enter">
+            <!-- Header Row -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+              <div class="flex flex-wrap items-center gap-3.5">
+                <h1 class="text-3xl sm:text-[34px] font-bold tracking-tight text-gray-900 dark:text-white">Money Flow</h1>
+
+                <!-- Diagram Mode Pill Switcher -->
+                <div class="relative">
+                  <button type="button" onclick="toggleDropdown('diagramModeDropdown')"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300/80 dark:border-gray-700 bg-transparent hover:bg-white dark:hover:bg-obsidian-850 text-sm font-medium text-gray-700 dark:text-gray-200 transition">
+                    <span id="diagramModeLabel">Sankey diagram</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+                  </button>
+                  <div id="diagramModeDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-float p-1.5 z-40">
+                    <button type="button" onclick="setDiagramMode('sankey', 'Sankey diagram')" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-brand-50 dark:hover:bg-obsidian-800 text-gray-800 dark:text-gray-200">Sankey diagram</button>
+                    <button type="button" onclick="setDiagramMode('breakdown', 'Flow breakdown')" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-brand-50 dark:hover:bg-obsidian-800 text-gray-800 dark:text-gray-200">Flow breakdown</button>
+                    <button type="button" onclick="setDiagramMode('bars', 'Category bars')" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-brand-50 dark:hover:bg-obsidian-800 text-gray-800 dark:text-gray-200">Category bars</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Action Icon Buttons -->
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="exportTransactionsCSV()" title="Export Money Flow Report (CSV)"
+                  class="w-10 h-10 rounded-full border border-gray-300/80 dark:border-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-obsidian-850 hover:border-brand-400 transition">
+                  <i data-lucide="file-down" class="w-[18px] h-[18px]"></i>
+                </button>
+
+                <div class="relative">
+                  <button type="button" onclick="toggleDropdown('moneyFlowMenu')" title="More Options"
+                    class="w-10 h-10 rounded-full border border-gray-300/80 dark:border-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-obsidian-850 hover:border-brand-400 transition">
+                    <i data-lucide="more-vertical" class="w-[18px] h-[18px]"></i>
+                  </button>
+                  <div id="moneyFlowMenu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-float p-1.5 z-40">
+                    <button type="button" onclick="closeAllDropdowns(); openTransactionModal();"
+                      class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-obsidian-800">
+                      <i data-lucide="plus-circle" class="w-4 h-4 text-brand-600"></i> Add Transaction
+                    </button>
+                    <button type="button" onclick="closeAllDropdowns(); resetAnalyticsFilters();"
+                      class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-obsidian-800">
+                      <i data-lucide="filter-x" class="w-4 h-4 text-gray-400"></i> Reset Filters
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Visualization Container -->
+            <div id="sankeyWrapper" class="relative w-full overflow-x-auto pb-2">
+              <!-- Sankey SVG Canvas (default) -->
+              <div id="sankeyViewContainer" class="min-w-[680px]">
+                <svg id="sankeySvg" viewBox="0 0 880 390" class="w-full h-auto select-none overflow-visible" role="img" aria-label="Interactive Money Flow Sankey Diagram"></svg>
+              </div>
+              <!-- Flow Breakdown View (alternate mode) -->
+              <div id="breakdownViewContainer" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 py-2"></div>
+              <!-- Category Bars View (alternate mode) -->
+              <div id="barsViewContainer" class="hidden bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800">
+                <div class="h-[320px]"><canvas id="categoryBarsChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT 3 COLS: Floating White Filters Card -->
+          <div class="lg:col-span-3 animate-enter delay-1">
+            <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-soft border border-gray-100/80 dark:border-gray-800">
+              <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Filters</h2>
+                <button id="toggleFilterBodyBtn" type="button" onclick="toggleFiltersCard()" title="Collapse / Expand Filters"
+                  class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-obsidian-800 transition">
+                  <i id="filterChevronIcon" data-lucide="chevron-up" class="w-4 h-4 transition-transform duration-200"></i>
+                </button>
+              </div>
+
+              <div id="filtersCardBody" class="space-y-6">
+                <!-- Time Period -->
+                <div>
+                  <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2.5">Time period</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-period="month" onclick="setAnalyticsPeriod('month')"
+                      class="period-pill px-4 py-2 rounded-full text-xs font-semibold transition">Month</button>
+                    <button type="button" data-period="year" onclick="setAnalyticsPeriod('year')"
+                      class="period-pill px-4 py-2 rounded-full text-xs font-semibold transition">Year</button>
+                    <div class="relative">
+                      <select id="customPeriodSelect" onchange="setAnalyticsPeriod(this.value)"
+                        class="appearance-none pl-3.5 pr-7 py-2 rounded-full text-xs font-semibold border border-gray-200 dark:border-gray-700 bg-transparent text-gray-700 dark:text-gray-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+                        <option value="all" class="dark:bg-obsidian-850">Select period</option>
+                        <option value="Q2" class="dark:bg-obsidian-850">Q2 (Apr–Jun)</option>
+                        <option value="Q3" class="dark:bg-obsidian-850">Q3 (Jul–Sep)</option>
+                        <option value="all" class="dark:bg-obsidian-850">All Time</option>
+                      </select>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cards Filter -->
+                <div>
+                  <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Cards</p>
+                  <div id="analyticsCardsFilter" class="space-y-3.5">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Categories Filter -->
+                <div>
+                  <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Categories</p>
+                  <div id="analyticsCategoriesFilter" class="flex flex-wrap gap-2">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Lower Section: "New report" Rounded Container Sheet -->
+      <div class="bg-[#ECEEF2] dark:bg-obsidian-900 rounded-t-[36px] border-t border-gray-200/70 dark:border-gray-800/80 transition-colors">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+          <!-- Report Header + Segmented Pill Tabs -->
+          <div class="flex flex-wrap items-center gap-5 mb-6 animate-enter delay-2">
+            <h2 class="text-2xl font-bold tracking-tight text-gray-600 dark:text-gray-300">New report</h2>
+
+            <div class="inline-flex items-center p-1 rounded-full bg-gray-200/80 dark:bg-obsidian-850 border border-gray-300/60 dark:border-gray-700/70">
+              <button type="button" data-report-tab="overview" onclick="setReportTab('overview')"
+                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Overview</button>
+              <button type="button" data-report-tab="income" onclick="setReportTab('income')"
+                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Income</button>
+              <button type="button" data-report-tab="expenses" onclick="setReportTab('expenses')"
+                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Expenses</button>
+            </div>
+          </div>
+
+          <!-- 3-Column Bento Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- COLUMN 1 (3 cols): Stacked KPI + Transaction Frequency -->
+            <div class="lg:col-span-3 flex flex-col gap-5 animate-enter delay-2">
+              <!-- Card A: Net Monthly Revenue -->
+              <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800 hover-lift">
+                <p id="kpiRevenueLabel" class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">Net Monthly Revenue</p>
+                <div class="flex items-center justify-between gap-2">
+                  <p id="kpiRevenueValue" class="text-2xl xl:text-[26px] font-extrabold tracking-tight text-gray-900 dark:text-white">+ $2,869.23</p>
+                  <span id="kpiRevenueBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white shrink-0">+12%</span>
+                </div>
+              </div>
+
+              <!-- Card B: Transaction Frequency -->
+              <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800 flex-1 flex flex-col hover-lift">
+                <div class="flex items-start justify-between mb-1">
+                  <div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Transaction Frequency</h3>
+                    <p class="text-xs text-gray-400">Monthly count of transactions</p>
+                  </div>
+                  <button type="button" onclick="navigateTo('transactions')" title="View All Transactions"
+                    class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-obsidian-800 transition shrink-0">
+                    <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Chart.js Line Chart with Floating Pill Callout -->
+                <div class="relative h-[135px] my-3">
+                  <div id="freqCalloutBadge" class="absolute right-6 top-1 z-10 px-2.5 py-0.5 rounded-lg bg-gray-900 dark:bg-brand-600 text-white text-[11px] font-bold shadow-sm pointer-events-none">55</div>
+                  <canvas id="txFrequencyChart"></canvas>
+                </div>
+
+                <!-- Interactive Monthly Rows -->
+                <div id="txFrequencyRows" class="mt-auto space-y-2.5 pt-2 border-t border-gray-100 dark:border-gray-800 text-xs"></div>
+              </div>
+            </div>
+
+            <!-- COLUMN 2 (4 cols): Expense Sources Donut Card -->
+            <div class="lg:col-span-4 bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800 flex flex-col animate-enter delay-3 hover-lift">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Expense Sources</h3>
+                <button type="button" onclick="openTransactionModal()" title="Add Expense"
+                  class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-obsidian-800 transition">
+                  <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Donut Chart + Center Text + Floating Callout -->
+              <div class="relative h-[225px] flex items-center justify-center my-2">
+                <canvas id="expenseSourcesChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-xs font-medium text-gray-400">Total</span>
+                  <span id="expenseSourcesTotal" class="text-3xl font-extrabold text-gray-900 dark:text-white leading-tight">6</span>
+                </div>
+                <div id="donutCalloutBadge" class="absolute right-6 top-14 px-2.5 py-1 rounded-lg bg-gray-900 dark:bg-brand-600 text-white text-xs font-bold shadow-md pointer-events-none">42%</div>
+              </div>
+
+              <!-- Breakdown List -->
+              <div id="expenseSourcesList" class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3 text-sm"></div>
+            </div>
+
+            <!-- COLUMN 3 (5 cols): Monthly Balance Combo Bar + Line Card -->
+            <div class="lg:col-span-5 bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800 flex flex-col animate-enter delay-4 hover-lift">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Monthly Balance</h3>
+                <button type="button" onclick="navigateTo('history')" title="View Monthly History"
+                  class="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-obsidian-800 transition">
+                  <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Combo Chart -->
+              <div class="relative h-[235px] w-full">
+                <div id="balancePeakBadge" class="absolute right-[21%] top-1 z-10 px-2.5 py-0.5 rounded-lg bg-gray-900 dark:bg-brand-600 text-white text-[11px] font-bold shadow-sm pointer-events-none">$78K</div>
+                <canvas id="monthlyBalanceChart"></canvas>
+              </div>
+
+              <!-- Monthly Income/Expense Summary Rows -->
+              <div id="monthlyBalanceRows" class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3 text-sm"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: DASHBOARD                                                -->
+    <!-- ================================================================ -->
+    <section id="view-dashboard" class="spa-view hidden max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Dashboard Overview</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Real-time summary of your Heroes accounts, cards, and cashflow.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openCardModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-obsidian-850 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:border-brand-500 transition">
+            <i data-lucide="credit-card" class="w-4 h-4 text-brand-600"></i> Add Card
+          </button>
+          <button type="button" onclick="openTransactionModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Transaction
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Animated KPI Cards with Mini Sparklines -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5" id="dashboardKpiGrid"></div>
+
+      <!-- Cashflow Trend + My Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Cashflow Area Chart (8 cols) -->
+        <div class="lg:col-span-8 bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-gray-900 dark:text-white">Cashflow Trend</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Income vs Expenses across active months</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400"><span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span> Income</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-500"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Expenses</span>
+            </div>
+          </div>
+          <div class="h-[280px]">
+            <canvas id="dashboardCashflowChart"></canvas>
+          </div>
+        </div>
+
+        <!-- My Cards Showcase (4 cols) -->
+        <div class="lg:col-span-4 bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white">My Cards</h2>
+            <button type="button" onclick="openCardModal()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">+ New Card</button>
+          </div>
+          <div id="dashboardCardsList" class="space-y-4 flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions Mini-Table -->
+      <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">Recent Transactions</h2>
+          <button type="button" onclick="navigateTo('transactions')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+            View all <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-gray-100 dark:border-gray-800 text-xs font-semibold text-gray-400 uppercase">
+                <th class="py-3 px-3">Merchant / Title</th>
+                <th class="py-3 px-3">Category</th>
+                <th class="py-3 px-3">Card</th>
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardRecentTxBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 3: TRANSACTIONS (FULL CRUD LEDGER)                          -->
+    <!-- ================================================================ -->
+    <section id="view-transactions" class="spa-view hidden max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Transactions Ledger</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Manage, filter, edit, and audit every transaction. All changes sync live with Analytics.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="exportTransactionsCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-obsidian-850 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:border-brand-500 transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+          </button>
+          <button type="button" onclick="openConfirmModal('Reset Data Default?', 'Restore all default Heroes transactions and settings?', resetDefaultData)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-obsidian-850 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:border-rose-400 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Default
+          </button>
+          <button type="button" onclick="openTransactionModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Transaction
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-4 sm:p-5 shadow-card border border-gray-100 dark:border-gray-800 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="lg:col-span-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="txSearchInput" type="text" placeholder="Search merchant, notes, category..." oninput="txState.page=1; renderTransactionsTable();"
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+          </div>
+          <select id="txCategoryFilter" onchange="txState.page=1; renderTransactionsTable();"
+            class="px-3.5 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+            <option value="all">All Categories</option>
+            <option value="Food & Drinks">Food & Drinks</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Subscription">Subscription</option>
+            <option value="Taxi & Delivery">Taxi & Delivery</option>
+            <option value="Income">Income</option>
+          </select>
+          <select id="txTypeFilter" onchange="txState.page=1; renderTransactionsTable();"
+            class="px-3.5 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <select id="txCardFilter" onchange="txState.page=1; renderTransactionsTable();"
+            class="px-3.5 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+            <option value="all">All Cards</option>
+          </select>
+          <select id="txStatusFilter" onchange="txState.page=1; renderTransactionsTable();"
+            class="px-3.5 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+            <option value="all">All Statuses</option>
+            <option value="Completed">Completed</option>
+            <option value="Pending">Pending</option>
+            <option value="Flagged">Flagged</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Bulk Actions Bar -->
+        <div id="txBulkBar" class="hidden flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-800">
+          <span class="text-sm font-semibold text-brand-800 dark:text-brand-200"><span id="txSelectedCount">0</span> transactions selected</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="bulkMarkCompleted()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Mark Completed</button>
+            <button type="button" onclick="bulkDeleteTransactions()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Delete Selected</button>
+            <button type="button" onclick="clearTxSelection()" class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-obsidian-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 text-xs font-semibold transition">Clear</button>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="border-b border-gray-100 dark:border-gray-800 text-xs font-semibold text-gray-400 uppercase">
+                <th class="py-3.5 px-3 w-10">
+                  <input id="txSelectAll" type="checkbox" class="heroes-checkbox" onchange="toggleSelectAllTx(this.checked)" />
+                </th>
+                <th class="py-3.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white select-none" onclick="sortTransactions('title')">
+                  <span class="inline-flex items-center gap-1">Merchant <span data-sort-icon="title"></span></span>
+                </th>
+                <th class="py-3.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white select-none" onclick="sortTransactions('category')">
+                  <span class="inline-flex items-center gap-1">Category <span data-sort-icon="category"></span></span>
+                </th>
+                <th class="py-3.5 px-3">Card / Source</th>
+                <th class="py-3.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white select-none" onclick="sortTransactions('date')">
+                  <span class="inline-flex items-center gap-1">Date <span data-sort-icon="date"></span></span>
+                </th>
+                <th class="py-3.5 px-3 cursor-pointer hover:text-gray-900 dark:hover:text-white select-none" onclick="sortTransactions('status')">
+                  <span class="inline-flex items-center gap-1">Status <span data-sort-icon="status"></span></span>
+                </th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-gray-900 dark:hover:text-white select-none" onclick="sortTransactions('amount')">
+                  <span class="inline-flex items-center justify-end gap-1">Amount <span data-sort-icon="amount"></span></span>
+                </th>
+                <th class="py-3.5 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="txEmptyState" class="hidden py-14 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-100 dark:bg-obsidian-800 flex items-center justify-center text-gray-400 mb-3">
+            <i data-lucide="inbox" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-gray-900 dark:text-white">No transactions found</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-4">Try adjusting your search query or active filters.</p>
+          <button type="button" onclick="resetTxFilters()" class="px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Reset Filters</button>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div id="txPaginationBar" class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400">
+          <div class="flex items-center gap-3">
+            <span id="txRangeInfo">Showing 1–8 of 24 transactions</span>
+            <select id="txPerPageSelect" onchange="txState.perPage=Number(this.value); txState.page=1; renderTransactionsTable();"
+              class="px-2.5 py-1 rounded-xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-xs font-semibold">
+              <option value="5">5 / page</option>
+              <option value="10" selected>10 / page</option>
+              <option value="20">20 / page</option>
+            </select>
+          </div>
+          <div id="txPageButtons" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 4: HISTORY (SAVED REPORTS & AUDIT LOG CRUD)                 -->
+    <!-- ================================================================ -->
+    <section id="view-history" class="spa-view hidden max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Financial History & Reports</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Monthly performance comparison and saved audit reports.</p>
+        </div>
+        <button type="button" onclick="openReportModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i> Generate New Report
+        </button>
+      </div>
+
+      <!-- Monthly Comparison Chart -->
+      <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-6 shadow-card border border-gray-100 dark:border-gray-800">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">Monthly Income vs Expense Comparison</h2>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">Apr – Sep 2026</span>
+        </div>
+        <div class="h-[250px]">
+          <canvas id="historyComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Reports CRUD Table -->
+      <div class="bg-white dark:bg-obsidian-850 rounded-3xl p-5 shadow-card border border-gray-100 dark:border-gray-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="reportSearchInput" type="text" placeholder="Search saved reports..." oninput="renderHistoryTable()"
+              class="w-full pl-10 pr-4 py-2 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+          </div>
+          <div class="flex items-center gap-2.5">
+            <select id="reportStatusFilter" onchange="renderHistoryTable()" class="px-3.5 py-2 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="all">All Status</option>
+              <option value="Published">Published</option>
+              <option value="Draft">Draft</option>
+              <option value="Archived">Archived</option>
+            </select>
+            <button id="reportBulkDeleteBtn" type="button" onclick="bulkDeleteReports()" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+              Delete Selected
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-gray-100 dark:border-gray-800 text-xs font-semibold text-gray-400 uppercase">
+                <th class="py-3 px-3 w-10"><input id="reportSelectAll" type="checkbox" class="heroes-checkbox" onchange="toggleSelectAllReports(this.checked)" /></th>
+                <th class="py-3 px-3">Report Name</th>
+                <th class="py-3 px-3">Period</th>
+                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3">Generated</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyReportsBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING SANKEY TOOLTIP ==================== -->
+  <div id="sankeyTooltip" class="hidden fixed z-50 pointer-events-none px-4 py-3 rounded-2xl bg-gray-900/95 dark:bg-obsidian-800/95 text-white shadow-float border border-white/10 text-xs max-w-xs backdrop-blur-md"></div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== TRANSACTION ADD/EDIT MODAL ==================== -->
+  <div id="txModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal('txModal')">
+    <div class="bg-white dark:bg-obsidian-850 rounded-3xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto border border-gray-200 dark:border-gray-700 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="txModalTitle" class="text-xl font-bold text-gray-900 dark:text-white">Add Transaction</h3>
+        <button type="button" onclick="closeModal('txModal')" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="txForm" onsubmit="saveTransactionForm(event)" novalidate class="space-y-4">
+        <input type="hidden" id="txEditId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Merchant / Title *</label>
+            <input id="txInputTitle" type="text" placeholder="e.g., Whole Foods Market"
+              class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+            <p id="txErrTitle" class="hidden text-xs text-rose-500 mt-1">Merchant title is required.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Amount (USD) *</label>
+            <input id="txInputAmount" type="number" step="0.01" min="0.01" placeholder="125.50"
+              class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+            <p id="txErrAmount" class="hidden text-xs text-rose-500 mt-1">Enter a valid amount greater than 0.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Type</label>
+            <select id="txInputType" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Category</label>
+            <select id="txInputCategory" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="Food & Drinks">Food & Drinks</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Subscription">Subscription</option>
+              <option value="Taxi & Delivery">Taxi & Delivery</option>
+              <option value="Income">Income</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Funding Source</label>
+            <select id="txInputSource" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="Own money">Own money</option>
+              <option value="Credit money">Credit money</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Card</label>
+            <select id="txInputCard" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Channel</label>
+            <select id="txInputChannel" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="Online purchase">Online purchase</option>
+              <option value="In-store shopping">In-store shopping</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Transfers">Transfers</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Date *</label>
+            <input id="txInputDate" type="date"
+              class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Status</label>
+            <select id="txInputStatus" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+              <option value="Flagged">Flagged</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Merchant Avatar URL (optional)</label>
+            <div class="flex items-center gap-3">
+              <input id="txInputAvatar" type="url" placeholder="https://images.unsplash.com/..." oninput="updateAvatarPreview(this.value)"
+                class="flex-1 px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm" />
+              <img id="txAvatarPreview" src="" alt="Preview" class="hidden w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-gray-700"
+                onerror="this.classList.add('hidden')" />
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Notes</label>
+            <textarea id="txInputNotes" rows="2" placeholder="Optional transaction memo..."
+              class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+          <button type="button" onclick="closeModal('txModal')" class="px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-obsidian-800 transition">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TRANSACTION DETAIL SLIDE-OVER DRAWER ==================== -->
+  <div id="detailDrawerBackdrop" class="hidden fixed inset-0 bg-black/40 backdrop-blur-xs z-40" onclick="closeDetailDrawer()"></div>
+  <aside id="detailDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-obsidian-850 z-50 transform translate-x-full transition-transform duration-300 shadow-2xl border-l border-gray-200 dark:border-gray-800 flex flex-col">
+    <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white">Transaction Details</h3>
+      <button type="button" onclick="closeDetailDrawer()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="detailDrawerBody" class="p-6 flex-1 overflow-y-auto space-y-5"></div>
+  </aside>
+
+  <!-- ==================== ADD CARD MODAL ==================== -->
+  <div id="cardModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal('cardModal')">
+    <div class="bg-white dark:bg-obsidian-850 rounded-3xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Add New Card</h3>
+        <button type="button" onclick="closeModal('cardModal')" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveCardForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Card Label *</label>
+          <input id="cardInputLabel" type="text" required placeholder="e.g., Business Platinum" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Last 4 Digits *</label>
+            <input id="cardInputLast4" type="text" maxlength="4" pattern="\d{4}" required placeholder="9012" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Theme</label>
+            <select id="cardInputTheme" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="gold">Amber Gold</option>
+              <option value="obsidian">Obsidian Indigo</option>
+              <option value="emerald">Emerald Slate</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('cardModal')" class="px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Create Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GENERATE / EDIT REPORT MODAL ==================== -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal('reportModal')">
+    <div class="bg-white dark:bg-obsidian-850 rounded-3xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="reportModalTitle" class="text-xl font-bold text-gray-900 dark:text-white">Generate New Report</h3>
+        <button type="button" onclick="closeModal('reportModal')" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveReportForm(event)" class="space-y-4">
+        <input type="hidden" id="reportEditId" />
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Report Title *</label>
+          <input id="reportInputName" type="text" required placeholder="e.g., Q3 Executive Cashflow Audit" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Period</label>
+            <select id="reportInputPeriod" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="September 2026">September 2026</option>
+              <option value="August 2026">August 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Full Year 2026">Full Year 2026</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Type</label>
+            <select id="reportInputType" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+              <option value="Cashflow">Cashflow</option>
+              <option value="Expenses">Expenses</option>
+              <option value="Tax Audit">Tax Audit</option>
+              <option value="Executive">Executive</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">Status</label>
+          <select id="reportInputStatus" class="w-full px-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-gray-700 text-sm">
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('reportModal')" class="px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Save Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal('settingsModal')">
+    <div class="bg-white dark:bg-obsidian-850 rounded-3xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Account Settings</h3>
+        <button type="button" onclick="closeModal('settingsModal')" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-gray-50 dark:bg-obsidian-900">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover" />
+          <div>
+            <p class="font-bold text-gray-900 dark:text-white">Elena Vance</p>
+            <p class="text-xs text-gray-500">Principal Finance Lead · Heroes Pro</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
+          <span class="font-medium text-gray-700 dark:text-gray-300">Currency Display</span>
+          <span class="font-bold text-gray-900 dark:text-white">USD ($)</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
+          <span class="font-medium text-gray-700 dark:text-gray-300">Auto-Sync LocalStorage</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Active</span>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="closeModal('settingsModal'); showToast('Account preferences verified.', 'success');" class="px-5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal('confirmModal')">
+    <div class="bg-white dark:bg-obsidian-850 rounded-3xl shadow-2xl w-full max-w-sm border border-gray-200 dark:border-gray-700 p-6 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 flex items-center justify-center mb-4">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-gray-900 dark:text-white">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-sm text-gray-500 dark:text-gray-400 mt-1.5 mb-6"></p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeModal('confirmModal')" class="px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-200">Cancel</button>
+        <button id="confirmModalActionBtn" type="button" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "heroes-financial-analytics-money-flow-dashboard",
+  "version": "1.0.0",
+  "description": "Heroes — an open-source financial analytics & money flow dashboard template.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 3000 ."
+  },
+  "keywords": [
+    "dashboard",
+    "finance",
+    "analytics",
+    "money-flow",
+    "sankey",
+    "tailwindcss",
+    "chartjs",
+    "template"
+  ],
+  "license": "MIT"
+}

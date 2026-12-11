@@ -1,0 +1,123 @@
+    :root {
+      --bg-canvas: #F5F6FA;
+      --bg-sheet: #ECEEF2;
+      --bg-card: #FFFFFF;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --border-subtle: #E5E7EB;
+    }
+
+    html.dark {
+      --bg-canvas: #0B0F19;
+      --bg-sheet: #0F1624;
+      --bg-card: #131A2A;
+      --text-primary: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --border-subtle: #1F2937;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Thin Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 70, 229, 0.55);
+    }
+
+    /* Staggered Entrance Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-enter {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.10s; }
+    .delay-3 { animation-delay: 0.16s; }
+    .delay-4 { animation-delay: 0.22s; }
+
+    /* Sankey Interactive Transitions */
+    .sankey-link {
+      transition: opacity 0.22s ease, filter 0.22s ease;
+      cursor: pointer;
+    }
+    .sankey-node {
+      transition: opacity 0.22s ease, transform 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .sankey-dimmed {
+      opacity: 0.16 !important;
+    }
+    .sankey-highlighted {
+      opacity: 0.92 !important;
+      filter: drop-shadow(0 4px 12px rgba(79, 70, 229, 0.28));
+    }
+
+    /* Subtle Lift for Cards */
+    .hover-lift {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Custom Checkbox */
+    .heroes-checkbox {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #CBD5E1;
+      background-color: transparent;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    html.dark .heroes-checkbox {
+      border-color: #334155;
+    }
+    .heroes-checkbox:checked {
+      background-color: #4F46E5;
+      border-color: #4F46E5;
+    }
+    .heroes-checkbox:checked::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Toast Animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
