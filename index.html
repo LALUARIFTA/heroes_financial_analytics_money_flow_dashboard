@@ -39,13 +39,13 @@
 
   <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-30 bg-[#F5F6FA]/90 dark:bg-obsidian-950/90 backdrop-blur-md border-b border-gray-200/70 dark:border-gray-800/70 transition-colors">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] py-3 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
 
       <!-- Left: Mobile Menu + Heroes Brand Logo + Navigation Tabs -->
-      <div class="flex items-center gap-4 lg:gap-10">
+      <div class="flex items-center gap-2 sm:gap-4 xl:gap-10">
         <!-- Mobile Hamburger -->
         <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu"
-          class="md:hidden p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-obsidian-800 transition">
+          class="lg:hidden p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-obsidian-800 transition">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
 
@@ -62,7 +62,7 @@
         </button>
 
         <!-- Desktop Navigation Tabs -->
-        <nav class="hidden md:flex items-center gap-7 h-[72px]" aria-label="Primary Navigation">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-7 h-[72px]" aria-label="Primary Navigation">
           <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')"
             class="nav-tab relative h-full flex items-center text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
             Dashboard
@@ -87,17 +87,17 @@
       </div>
 
       <!-- Right Controls: Global Search, Theme Pill, Notifications, Profile Avatar -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5">
+      <div class="contents sm:flex sm:items-center sm:gap-3.5">
 
         <!-- Expandable Global Search -->
-        <div class="relative" id="globalSearchWrapper">
+        <div class="relative order-last w-full sm:order-none sm:w-auto" id="globalSearchWrapper">
           <div class="flex items-center bg-white dark:bg-obsidian-850 border border-gray-200/80 dark:border-gray-700/80 rounded-full px-3 py-1.5 shadow-sm transition-all focus-within:ring-2 focus-within:ring-brand-500/40">
             <i data-lucide="search" class="w-4 h-4 text-gray-400 shrink-0"></i>
-            <input id="globalSearchInput" type="text" placeholder="Search... (Ctrl+K)" autocomplete="off"
-              class="w-24 sm:w-40 focus:w-44 sm:focus:w-56 transition-all bg-transparent border-none outline-none text-sm pl-2 text-gray-800 dark:text-gray-100 placeholder-gray-400" />
+            <input aria-label="Search" id="globalSearchInput" type="text" placeholder="Search... (Ctrl+K)" autocomplete="off"
+              class="w-full min-w-0 sm:w-40 sm:focus:w-48 xl:focus:w-56 transition-all bg-transparent border-none outline-none text-sm pl-2 text-gray-800 dark:text-gray-100 placeholder-gray-400" />
           </div>
           <!-- Live Search Dropdown -->
-          <div id="globalSearchDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-float overflow-hidden z-50">
+          <div id="globalSearchDropdown" class="hidden absolute right-0 mt-2 w-full sm:w-80 lg:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-float overflow-hidden z-50">
             <div class="px-4 py-2.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Quick Search Results</span>
               <span class="text-[11px] text-gray-400">ESC to close</span>
@@ -119,14 +119,14 @@
         </div>
 
         <!-- Notification Bell Dropdown -->
-        <div class="relative">
+        <div class="sm:relative">
           <button id="notifBtn" type="button" onclick="toggleDropdown('notifDropdown')" title="Notifications"
             class="relative w-10 h-10 rounded-full bg-white dark:bg-obsidian-850 border border-gray-200/80 dark:border-gray-700/80 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-obsidian-800 shadow-sm transition">
             <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
             <span id="notifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-obsidian-850"></span>
           </button>
 
-          <div id="notifDropdown" class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-3xl shadow-float overflow-hidden z-50">
+          <div id="notifDropdown" class="hidden absolute inset-x-4 top-full sm:left-auto sm:right-0 mt-2.5 sm:w-96 bg-white dark:bg-obsidian-850 border border-gray-200 dark:border-gray-700 rounded-3xl shadow-float overflow-hidden z-50">
             <div class="px-5 py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <h3 class="font-bold text-sm text-gray-900 dark:text-white">Notifications</h3>
@@ -191,7 +191,7 @@
         </div>
         <span class="font-extrabold text-lg text-gray-900 dark:text-white">Heroes</span>
       </div>
-      <button type="button" onclick="closeMobileDrawer()" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-obsidian-800">
+      <button aria-label="Close navigation menu" type="button" onclick="closeMobileDrawer()" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-obsidian-800">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
@@ -353,11 +353,11 @@
 
             <div class="inline-flex items-center p-1 rounded-full bg-gray-200/80 dark:bg-obsidian-850 border border-gray-300/60 dark:border-gray-700/70">
               <button type="button" data-report-tab="overview" onclick="setReportTab('overview')"
-                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Overview</button>
+                class="report-tab px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Overview</button>
               <button type="button" data-report-tab="income" onclick="setReportTab('income')"
-                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Income</button>
+                class="report-tab px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Income</button>
               <button type="button" data-report-tab="expenses" onclick="setReportTab('expenses')"
-                class="report-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Expenses</button>
+                class="report-tab px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Expenses</button>
             </div>
           </div>
 
@@ -843,7 +843,7 @@
   <aside id="detailDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-obsidian-850 z-50 transform translate-x-full transition-transform duration-300 shadow-2xl border-l border-gray-200 dark:border-gray-800 flex flex-col">
     <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
       <h3 class="text-lg font-bold text-gray-900 dark:text-white">Transaction Details</h3>
-      <button type="button" onclick="closeDetailDrawer()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500">
+      <button aria-label="Close transaction details" type="button" onclick="closeDetailDrawer()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-obsidian-800 text-gray-500">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
