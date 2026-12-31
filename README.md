@@ -1,6 +1,6 @@
 # Heroes — Financial Analytics & Money Flow Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 A modern, responsive **finance analytics dashboard template** built with Tailwind CSS, Chart.js and Lucide icons. Interactive Sankey money-flow diagram, transaction management, saved reports and a full light/dark theme — no build step required.
 
